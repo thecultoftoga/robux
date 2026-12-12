@@ -179,9 +179,10 @@ const VIEWS={
  dashboard:()=>`<div class="hero"><img class="hero-img" alt="" src="${IMG}"><div><h1>Burn your moneybux.<br>IA Slop make you <b>broken</b>.</h1><p class="tag">Bet. Play. Owe. Obey. Welcome to <b>MoneyBlox.</b></p>
  ${S.user?`<div class="wallet"><div><small class="k">CREDITS</small><div class="amt">${F(S.credits)}${GEM}</div><a class="btn red" target="_blank" rel="noopener" href="https://throne.com/moneybloxgoth/item/84516d77-5697-4c8f-bc07-f73d51941352">ADD CREDITS +</a></div><div><small class="k">OWED</small><div class="amt">$${F(S.owed)}</div><a class="btn" target="_blank" rel="noopener" href="https://throne.com/moneybloxgoth/item/84516d77-5697-4c8f-bc07-f73d51941352">+ PAY UP</a></div></div><a class="btn red" href="#games">CHOOSE YOUR GAME →</a>`
  :`<form class="acct" onsubmit="return doAuth(event)" novalidate><p class="note">Send on Throne, then ask moneybloxgoth for your PIN. Only she can create accounts.</p>
- <div class="tabs"><button type="button" class="tab on">Sign in</button></div>
+<a href="https://throne.com/moneybloxgoth/item/84516d77-5697-4c8f-bc07-f73d51941352" target="_blank" class="btn red" style="display:inline-block;margin:12px 0;padding:12px 28px">Buy Credbux to enter</a>
+ 
  <label>Throne username<input id="au" autocomplete="username"></label><label>4-digit PIN<input id="ap" type="password" maxlength="4" inputmode="numeric"></label><div class="err" id="err" role="alert"></div>
- <button class="sub" type="submit">${tab==='up'?'Create account':'Sign in'}</button></form>`}</div></div>`,
+ <button class="sub" type="submit" style="background:#f3e8e2;color:#150608;border-color:#f3e8e2">Sign in</button></form>`}</div></div>`,
  games:()=>`<section class="panel pad"><h2>Choose your game</h2><div class="gg">${Object.keys(GAMES).map(k=>`<div class="gc"><h3>${GAMES[k].n}</h3><p>${GAMES[k].d}</p><div class="ic">${GAMES[k].ic}</div><a class="btn red" href="#${k}">PLAY ${GAMES[k].n.toUpperCase()} →</a></div>`).join('')}</div></section>${feedP()}`,
  leaderboard:()=>`<section class="panel pad"><h2>Leaderboard</h2><table><thead><tr><th>#</th><th>PLAYER</th><th>PLAYS</th><th>SPENT</th></tr></thead><tbody>${lbRows()}</tbody></table><p class="note" style="margin-top:12px">Only real players who have played appear here.</p></section>`,
  history:()=>`<section class="panel pad"><h2>History</h2>${S.hist.length?`<table><thead><tr><th>GAME</th><th>BET</th><th>MULT</th><th>RESULT</th></tr></thead><tbody>${S.hist.slice(0,30).map(h=>`<tr><td style="color:var(--tx)">${h.g}</td><td>$${h.bet}</td><td>${h.m}x</td><td class="${h.net>=0?'win':'lose'}">${h.net>=0?'+':'-'}$${F(Math.abs(h.net))}</td></tr>`).join('')}</tbody></table>`:'<p class="note">No rounds yet. Pick a game and drop your first bet.</p><a class="btn red" style="margin-top:14px" href="#games">GO TO GAMES</a>'}</section>`,
@@ -201,8 +202,8 @@ const ADMIN_PASS = "bloxadmin";
 function doAuth(e){e.preventDefault();const u=$('#au').value.trim(),p=$('#ap').value,k=u.toLowerCase();let a=DB[k];
  const er=t=>{$('#err').textContent=t;return false};
  if(!u||!/^\d{4}$/.test(p))return er('Enter your Throne username and the 4-digit PIN I gave you.');
- if(tab==='up'){return er('Accounts are created by moneybloxgoth. Send on Throne then ask me for your PIN.');}
- if(!a||a.pin!==p)return er('Username or PIN is wrong. Ask moneybloxgoth for access.');
+ // create disabled
+ if(!a||a.pin!==p)return er('Username or PIN is wrong. Ask <a href="https://x.com/moneybloxgoth">moneybloxgoth</a> for access.');
  S=Object.assign({},a);DB[k]=S;save();draw();return false}
 function logout(){S={user:null,key:null,pin:'',credits:0,owed:0,spent:0,plays:0,hist:[]};location.hash='dashboard';draw()}
 
