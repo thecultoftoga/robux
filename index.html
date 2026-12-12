@@ -180,7 +180,7 @@ const VIEWS={
  ${S.user?`<div class="wallet"><div><small class="k">CREDITS</small><div class="amt">${F(S.credits)}${GEM}</div><a class="btn red" target="_blank" rel="noopener" href="https://throne.com/moneybloxgoth/item/84516d77-5697-4c8f-bc07-f73d51941352">ADD CREDITS +</a></div><div><small class="k">OWED</small><div class="amt">$${F(S.owed)}</div><a class="btn" target="_blank" rel="noopener" href="https://throne.com/moneybloxgoth/item/84516d77-5697-4c8f-bc07-f73d51941352">+ PAY UP</a></div></div><a class="btn red" href="#games">CHOOSE YOUR GAME →</a>`
  :`<form class="acct" onsubmit="return doAuth(event)" novalidate><p class="note">Send on Throne, then ask moneybloxgoth for your PIN. Only she can create accounts.</p>
 <a href="https://throne.com/moneybloxgoth/item/84516d77-5697-4c8f-bc07-f73d51941352" target="_blank" class="btn red" style="display:inline-block;margin:12px 0;padding:12px 28px">Buy Credbux to enter</a>
- 
+ <div class="tabs"><button type="button" class="tab on">Sign in</button></div>
  <label>Throne username<input id="au" autocomplete="username"></label><label>4-digit PIN<input id="ap" type="password" maxlength="4" inputmode="numeric"></label><div class="err" id="err" role="alert"></div>
  <button class="sub" type="submit" style="background:#f3e8e2;color:#150608;border-color:#f3e8e2">Sign in</button></form>`}</div></div>`,
  games:()=>`<section class="panel pad"><h2>Choose your game</h2><div class="gg">${Object.keys(GAMES).map(k=>`<div class="gc"><h3>${GAMES[k].n}</h3><p>${GAMES[k].d}</p><div class="ic">${GAMES[k].ic}</div><a class="btn red" href="#${k}">PLAY ${GAMES[k].n.toUpperCase()} →</a></div>`).join('')}</div></section>${feedP()}`,
@@ -203,7 +203,7 @@ function doAuth(e){e.preventDefault();const u=$('#au').value.trim(),p=$('#ap').v
  const er=t=>{$('#err').textContent=t;return false};
  if(!u||!/^\d{4}$/.test(p))return er('Enter your Throne username and the 4-digit PIN I gave you.');
  // create disabled
- if(!a||a.pin!==p)return er('Username or PIN is wrong. Ask <a href="https://x.com/moneybloxgoth">moneybloxgoth</a> for access.');
+ if(!a||a.pin!==p)return er('Username or PIN is wrong. Ask moneybloxgoth for access.');
  S=Object.assign({},a);DB[k]=S;save();draw();return false}
 function logout(){S={user:null,key:null,pin:'',credits:0,owed:0,spent:0,plays:0,hist:[]};location.hash='dashboard';draw()}
 
